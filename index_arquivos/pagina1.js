@@ -14,7 +14,7 @@ pagina(1, [
 
 
   ["Lista de filmes", "https://sites.google.com/view/todotipodefilmeemhd/lista-de-filmes-1", "Filmes, Vídeos, Site"],
-  ["MEU-GERADOR-DE-APP", "https://jbmsantos0398.github.io/MEU-GERADOR-DE-APP/", "Criar Apk, Fazer Aplicativos, Gerar App"],
+  ["MEU-GERADOR-DE-APP ⭐⭐⭐⭐⭐", "https://jbmsantos0398.github.io/MEU-GERADOR-DE-APP/", "Criar Apk, Fazer Aplicativos, Gerar App"],
   ["CINEPRETO", "https://jbmsantos0398.github.io/CINEPRETO/", "Meus sites, Santos0398, Site de filmes"],
   ["Olhosnatv", "https://www.olhosnatv.com.br/", "Site de canais de tv, Tv online"],
   ["Soundcloud", "https://soundcloud.com/discover", "Site de músicas,"],
@@ -35,7 +35,7 @@ pagina(1, [
 
   ["Baixelivros", "https://www.baixelivros.com.br/", "Site de livros e-book's"],
   ["SITESRELCIONADOS Meussitesemgeral", "https://jbmsantos0398.github.io/SITESRELCIONADOSMeussitesemgeral/", "Meus sites, Todos meus sites, Santos0398"],
-  ["Nome⚫", "Link⚫", "Aplicativo, App, Apk, Categorias⚫, Categorias⚫"],
+  ["Downloads de Apps", "Link⚫", "Aplicativo, App, Apk, Categorias⚫, Categorias⚫"],
   ["Nome⚫", "Link⚫", "Programas, Pc, Categorias⚫"],
   ["Nome⚫", "Link⚫", "Downloads, Categorias⚫, Categorias⚫"],
 
