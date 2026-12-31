@@ -41,7 +41,7 @@ pagina(1, [
 
 
 
-  ["Nome⚫", "Link⚫", "Html, Categorias⚫, Categorias⚫"],
+  ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
   ["Televisao.tv", "https://televisao.tv/filmes-online", "Site de canais de tv online"],
   ["MINHA-LISTA-DE-TUDO-LINKS", "https://jbmsantos0398.github.io/MINHA-LISTA-DE-TUDO-LINKS/", "Meus sites, ⭐, Links, Santos0398"],
   ["LINKSPARAAPPESITES", "https://jbmsantos0398.github.io/LINKSPARAAPPESITES/", "Meus sites, Links, Santos0398"],
