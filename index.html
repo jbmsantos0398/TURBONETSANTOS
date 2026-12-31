@@ -1,0 +1,242 @@
+<meta charset="utf-8"><!DOCTYPE html><html lang="pt-br">
+<head><title>TURBO NET SANTOS</title>
+<link rel="sortcut icon" href="https://cdn.pixabay.com/photo/2016/09/07/06/33/infinity-1650898_1280.png" type="image/gif" /><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Links</title>
+  <style>
+    body { max-width: 100%; margin: 0 auto; padding: 0 16px 150px; text-align: center; font-family: system-ui, sans-serif; font-size: 22px; }
+    input { width: 100%; box-sizing: border-box; padding: 14px; font-size: 21px; background: #c92a2a; color: #fff; border: 0; border-radius: 6px; }
+    input::placeholder { color: #fff; }
+    input::-webkit-search-cancel-button { display: none; }
+    .campo { position: sticky; top: 0; background: #fff; padding: 12px 0; }
+    .campo input { display: block; padding-right: 44px; }
+    #limpar { position: absolute; top: 12px; right: 0; bottom: 12px; width: 44px; border: 0; background: none; color: #fff; font-size: 18px; }
+    .botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    button { padding: 6px 12px; cursor: pointer; font: inherit; }
+    button[aria-current="page"] { background: #222; color: #fff; }
+    #lista { margin: 20px 0; text-align: left; }
+    #lista a { display: list-item; width: fit-content; margin: 0 0 20px 20px; }
+    mark { background: #8ce99a; }
+    /* paginação presa no final da tela */
+    #paginas { position: fixed; bottom: 0; left: 0; right: 0; flex-wrap: nowrap; gap: 4px; padding: 12px 4px; background: #fff; border-top: 1px solid #ddd; }
+    #paginas:empty { display: none; }
+    #paginas button { flex: none; min-width: 44px; padding: 6px; }
+    #topo { position: fixed; right: 16px; bottom: 80px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #222; color: #fff; }
+    #lista div { display: list-item; margin: 0 0 20px 20px; }
+    #lista div a { display: inline; margin: 0; }
+    .categoria { font-size: 0.75em; color: #555; background: #eee; border-radius: 10px; padding: 2px 8px; }
+  </style>
+</head>
+<body>
+
+
+
+
+
+<!---------------------------------------------------------------------------------->
+<!---------------------------------------------------------------------------------->
+<!---------------------------------------------------------------------------------->
+<!---------------------------------------------------------------------------------->
+<center><h1>TURBO NET SANTOS, 03:58 30/12/2026</h1>
+  <h2>BEM VINDOS (AS)</h2></center>
+<!---------------------------------------------------------------------------------->
+<!-----------------------RELOGIO NOVO RELÓGIO BOM-------SEM MARK----------------->
+<center><u><html><head><title></title></head><body><SCRIPT LANGUAGE="JAVASCRIPT">
+<!--
+var now = new Date();
+var mName = now.getMonth() +1 ;
+var dName = now.getDay() +1;
+var dayNr = now.getDate();
+var yearNr=now.getYear();
+if(dName==1) {Day = "Domingo";}
+if(dName==2) {Day = "Segunda-feira";}
+if(dName==3) {Day = "Terça-feira";}
+if(dName==4) {Day = "Quarta-feira";}
+if(dName==5) {Day = "Quinta-feira";}
+if(dName==6) {Day = "Sexta-feira";}
+if(dName==7) {Day = "Sábado";}
+if(mName==1){Month = "Janeiro";}
+if(mName==2){Month = "Fevereiro";}
+if(mName==3){Month = "Março";}
+if(mName==4){Month = "Abril";}
+if(mName==5){Month = "Maio";}
+if(mName==6){Month = "Junho";}
+if(mName==7){Month = "Julho";}
+if(mName==8){Month = "Agosto";}
+if(mName==9){Month = "Setembro";}
+if(mName==10){Month = "Outubro";}
+if(mName==11){Month = "Novembro";}
+if(mName==12){Month = "Dezembro";}
+if(yearNr < 2000) {Year = 1900 + yearNr;}
+else {Year = yearNr;}
+var todaysDate =(" " + Day + ", " + dayNr + "/" + Month + "/" + Year);
+document.write('  '+todaysDate);
+//-->
+</SCRIPT><mark><FONT COLOR="red"> <B>
+<SPAN ID="Clock">00:00:00</SPAN>
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+  var Elem = document.getElementById("Clock");
+  function Horario(){ 
+    var Hoje = new Date(); 
+    var Horas = Hoje.getHours(); 
+    if(Horas < 10){ 
+      Horas = "0"+Horas; 
+    } 
+    var Minutos = Hoje.getMinutes(); 
+    if(Minutos < 10){ 
+      Minutos = "0"+Minutos; 
+    } 
+    var Segundos = Hoje.getSeconds(); 
+    if(Segundos < 10){ 
+      Segundos = "0"+Segundos; 
+    } 
+    Elem.innerHTML = Horas+":"+Minutos+":"+Segundos; 
+    } 
+    window.setInterval("Horario()",1000);
+//-->
+</SCRIPT></B></FONT></mark></body></html></u></center><hr class="new1">
+<!---------------------------------------------------------------------------------->
+<!---------------------------------------------------------------------------------->
+
+
+
+
+
+
+    <div class="campo">
+      <input type="search" id="busca" placeholder="Pesquise aqui..." aria-label="Buscar links">
+      <button type="button" id="limpar" aria-label="Limpar busca">✕</button>
+    </div>
+
+  <!-- Os links ficam na pasta index_arquivos -->
+  <main id="lista"></main>
+
+  <p id="vazio" hidden>Nenhum link encontrado.</p>
+  <nav class="botoes" id="paginas" aria-label="Páginas"></nav>
+
+  <button type="button" id="topo" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+
+  <script>
+    document.getElementById('topo').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    const TOTAL_PAGINAS = 100; // quantos arquivos paginaN.js existem em index_arquivos
+
+    const busca = document.getElementById('busca');
+    const paginas = {};  // links de cada página já carregada
+    const pedidos = {};  // arquivos já pedidos
+    const limpar = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    // cada arquivo de index_arquivos chama esta função
+    function pagina(n, lista) { paginas[n] = lista; }
+
+    // baixa o arquivo de uma página só quando for preciso
+    function carregar(n) {
+      return pedidos[n] ??= new Promise(pronto => {
+        const script = document.createElement('script');
+        script.src = `index_arquivos/pagina${n}.js`;
+        script.onload = pronto;
+        script.onerror = () => { delete pedidos[n]; pronto(); };
+        document.head.append(script);
+      });
+    }
+
+    // pinta de verde cada palavra buscada que aparece no nome
+    function destacar(link, nome, termos) {
+      const base = limpar(nome);
+      const marcado = new Array(nome.length).fill(false);
+      termos.forEach(t => {
+        for (let i = base.indexOf(t); i >= 0; i = base.indexOf(t, i + 1))
+          marcado.fill(true, i, i + t.length);
+      });
+      const partes = [];
+      for (let i = 0, j; i < nome.length; i = j) {
+        for (j = i + 1; j < nome.length && marcado[j] === marcado[i]; j++);
+        let parte = nome.slice(i, j);
+        if (marcado[i]) {
+          const marca = document.createElement('mark');
+          marca.textContent = parte;
+          parte = marca;
+        }
+        partes.push(parte);
+      }
+      link.replaceChildren(...partes);
+    }
+
+    let atual = 1;
+    let vez = 0;
+
+    function botao(texto, aoClicar) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = texto;
+      b.onclick = aoClicar;
+      return b;
+    }
+
+    async function mostrar() {
+      const minhaVez = ++vez;
+      const termos = limpar(busca.value).split(/\s+/).filter(Boolean);
+      const numeros = Array.from({ length: TOTAL_PAGINAS }, (_, i) => i + 1);
+      // sem busca, carrega só a página atual; na busca, carrega todas
+      const precisa = termos.length ? numeros : [atual];
+      await Promise.all(precisa.map(carregar));
+      if (minhaVez !== vez) return; // o usuário já fez outra ação
+
+      const achados = precisa.flatMap(n => paginas[n] ?? []).filter(([nome, url, categorias = '']) =>
+        termos.every(t => limpar(nome + ' ' + categorias).includes(t)));
+
+      document.getElementById('lista').replaceChildren(...achados.map(([nome, url, categorias]) => {
+        const linha = document.createElement('div');
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        destacar(a, nome, termos);
+        linha.append(a);
+        if (categorias) {
+          const etiqueta = document.createElement('span');
+          etiqueta.className = 'categoria';
+          destacar(etiqueta, categorias, termos);
+          linha.append(' ', etiqueta);
+        }
+        return linha;
+      }));
+      const vazio = document.getElementById('vazio');
+      vazio.textContent = termos.length ? 'Nenhum link encontrado.' : 'Nenhum link nesta página.';
+      vazio.hidden = achados.length > 0;
+
+      const barra = document.getElementById('paginas');
+      barra.replaceChildren();
+      if (termos.length || TOTAL_PAGINAS < 2) return;
+      // mostra só 5 números de cada vez; eles avançam junto com a página
+      const primeiro = Math.max(1, Math.min(atual - 2, TOTAL_PAGINAS - 4));
+      const ultimo = Math.min(TOTAL_PAGINAS, primeiro + 4);
+      const criar = (texto, n, rotulo) => {
+        const b = botao(texto, () => { atual = n; mostrar(); });
+        if (rotulo) b.setAttribute('aria-label', rotulo);
+        b.disabled = n < 1 || n > TOTAL_PAGINAS;
+        barra.append(b);
+        return b;
+      };
+      criar('‹', atual - 1, 'Página anterior');
+      for (let n = primeiro; n <= ultimo; n++) {
+        const b = criar(n, n);
+        if (n === atual) b.setAttribute('aria-current', 'page');
+      }
+      criar('›', atual + 1, 'Próxima página');
+    }
+
+    busca.addEventListener('input', () => { mostrar(); });
+    document.getElementById('limpar').onclick = () => {
+      busca.value = '';
+      mostrar();
+      busca.focus();
+    };
+    mostrar();
+  </script>
+
+</body>
+</html>
