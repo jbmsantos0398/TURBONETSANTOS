@@ -37,7 +37,7 @@ pagina(1, [
   ["SITESRELCIONADOS Meussitesemgeral", "https://jbmsantos0398.github.io/SITESRELCIONADOSMeussitesemgeral/", "Meus sites, Todos meus sites, Santos0398"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
-  ["Programas", "Link⚫", "Meus sites, Programas, Pc, Downloads,"],
+  ["APK-E-PROGRAMAS", "https://jbmsantos0398.github.io/APK-E-PROGRAMAS/", "Meus sites, Programas, Pc, Downloads, App, Aplicativos"],
 
 
 
