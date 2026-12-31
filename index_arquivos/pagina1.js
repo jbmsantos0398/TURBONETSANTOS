@@ -35,8 +35,8 @@ pagina(1, [
 
   ["Baixelivros", "https://www.baixelivros.com.br/", "Site de livros e-book's"],
   ["SITESRELCIONADOS Meussitesemgeral", "https://jbmsantos0398.github.io/SITESRELCIONADOSMeussitesemgeral/", "Meus sites, Todos meus sites, Santos0398"],
-  ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
-  ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
+  ["💥🎬 Filmes", "https://youtube.com/playlist?list=PLSvaW_z8zK00xWB1Fd6hwk-dX3hSSfkt0&si=ToPxNSLBNwzbN6Zm", "Playlists, Youtube"],
+  ["Iva Soares", "https://www.youtube.com/@IvaSoares", "Canais do youtube"],
   ["APK-E-PROGRAMAS", "https://jbmsantos0398.github.io/APK-E-PROGRAMAS/", "Meus sites, Programas, Pc, Downloads, App, Aplicativos"],
 
 
