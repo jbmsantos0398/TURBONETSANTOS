@@ -36,8 +36,8 @@ pagina(1, [
   ["Baixelivros", "https://www.baixelivros.com.br/", "Site de livros e-book's"],
   ["SITESRELCIONADOS Meussitesemgeral", "https://jbmsantos0398.github.io/SITESRELCIONADOSMeussitesemgeral/", "Meus sites, Todos meus sites, Santos0398"],
   ["Downloads de Apps", "Link⚫", "Aplicativo, App, Apk, Categorias⚫, Categorias⚫"],
-  ["Nome⚫", "Link⚫", "Programas, Pc, Categorias⚫"],
-  ["Nome⚫", "Link⚫", "Downloads, Categorias⚫, Categorias⚫"],
+  ["Programas", "Link⚫", "Programas, Pc, Categorias⚫"],
+  ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
 
 
 
@@ -56,9 +56,9 @@ pagina(1, [
 
   ["BUSCA-LINKS-santos0398", "https://jbmsantos0398.github.io/BUSCA-LINKS-santos0398/", "Meus sites, Links, Santos0398"],
   ["Conversor de site em APK ⭐⭐⭐", "https://t.me/c/2443250533/4/815", "( Telegram ), Criar APP, Apk, Aplicativo"],
-  ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
-  ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
-  ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
+  ["DOWNLOADSDEMEUSAPPS ⭐⭐⭐⭐⭐", "https://jbmsantos0398.github.io/DOWNLOADSDEMEUSAPPS/", "Meus sites, App, Apk, Aplicativos"],
+  ["DOWNLOADS", "https://jbmsantos0398.github.io/DOWNLOADS/", "Meus sites, Html, Zip"],
+  ["DOWNLOADS-1", "https://jbmsantos0398.github.io/DOWNLOADS-1/", "Meus sites, Html, Zip"],
 
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
