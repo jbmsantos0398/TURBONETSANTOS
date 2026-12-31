@@ -55,7 +55,7 @@ pagina(1, [
 
 
   ["BUSCA-LINKS-santos0398", "https://jbmsantos0398.github.io/BUSCA-LINKS-santos0398/", "Meus sites, Links, Santos0398"],
-  ["Conversor de site em APK ⭐⭐⭐⭐⭐", "https://t.me/c/2443250533/4/815", "Criar APP, Apk, Aplicativo, ( Telegram )"],
+  ["Conversor de site em APK ⭐⭐⭐", "https://t.me/c/2443250533/4/815", "( Telegram ), Criar APP, Apk, Aplicativo"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
