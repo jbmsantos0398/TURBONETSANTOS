@@ -14,7 +14,7 @@ pagina(1, [
 
 
   ["Lista de filmes", "https://sites.google.com/view/todotipodefilmeemhd/lista-de-filmes-1", "Filmes, Vídeos, Site"],
-  ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
+  ["MEU-GERADOR-DE-APP", "https://jbmsantos0398.github.io/MEU-GERADOR-DE-APP/", "Criar Apk, Fazer Aplicativos, Gerar App"],
   ["CINEPRETO", "https://jbmsantos0398.github.io/CINEPRETO/", "Meus sites, Santos0398, Site de filmes"],
   ["Olhosnatv", "https://www.olhosnatv.com.br/", "Site de canais de tv, Tv online"],
   ["Soundcloud", "https://soundcloud.com/discover", "Site de músicas,"],
