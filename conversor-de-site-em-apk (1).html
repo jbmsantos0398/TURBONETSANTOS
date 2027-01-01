@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversor de site em APK</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f6efec);--fraco:light-dark(#5c5653,#b5aaa5);--linha:light-dark(#8b8480,#80746e);--campo:light-dark(#fff,#1e1714);--erro:light-dark(#b3200a,#ff9a80);--app:#1a5adc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:100vh}
+form{padding:clamp(20px,4vw,56px);max-width:760px;width:100%;justify-self:end}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h1+p{margin:0 0 28px;color:var(--fraco);max-width:56ch}
+label,legend{display:block;font-weight:600;margin:0 0 6px;padding:0}
+fieldset{border:0;padding:0;margin:0 0 22px}.c{margin:0 0 22px}
+small{display:block;font-size:14px;color:var(--fraco);margin-top:6px}
+input[type=text],input[type=number],select{width:100%;height:48px;padding:0 12px;font:inherit;color:inherit;background:var(--campo);border:1px solid var(--linha);border-radius:6px}
+input[type=color]{width:64px;height:48px;padding:4px;background:var(--campo);border:1px solid var(--linha);border-radius:6px}
+input[type=file]{font:inherit;font-size:15px;width:100%;padding:8px 0}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;min-height:44px;padding:0 14px;margin-right:12px;border:1px solid var(--linha);border-radius:6px;background:var(--campo);color:inherit}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:#d93a10;flex:none;margin:0}
+.op{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400;margin:0}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:16px}.modo{display:flex;gap:4px 24px;flex-wrap:wrap}
+button,.baixar{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border-radius:6px;border:1px solid var(--linha);background:var(--campo);color:inherit;cursor:pointer}
+#gerar{width:100%;min-height:56px;font-size:18px;background:#ff4a1c;border-color:#ff4a1c;color:#120d0b}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid #ff4a1c;outline-offset:2px}
+details{border-top:1px solid var(--linha);margin:0 0 22px}summary{padding:14px 0;font-weight:600;cursor:pointer}
+#estado{margin:16px 0 0;overflow-wrap:anywhere}#estado.erro{color:var(--erro);font-weight:600}
+.baixar{display:grid;place-items:center;text-decoration:none;text-align:center;background:var(--ink);color:var(--bg);margin-top:12px;padding:12px}
+aside{background:#ff4a1c;color:#120d0b;padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.fone{width:min(270px,78%);aspect-ratio:9/18;border-radius:34px;border:9px solid #120d0b;background:#ffd9cc;display:flex;flex-direction:column;overflow:hidden}
+.fone i{display:block;height:28px;background:var(--app)}.fone div{margin:auto;text-align:center;padding:12px;max-width:100%}
+canvas{width:96px;height:96px;border-radius:50%}.fone b{display:block;margin-top:8px;font-weight:600;overflow-wrap:anywhere}
+ol{margin:0;padding-left:22px;max-width:44ch}li{margin:6px 0}h2{font-size:22px;margin:0 0 8px;line-height:1.2}
+[hidden]{display:none!important}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}form{justify-self:start}}
+</style></head><body><main>
+<form id="f" novalidate>
+<h1>Conversor de site em APK</h1>
+<p>Transforme um site em aplicativo Android. O APK é montado neste aparelho: nada é enviado para a internet.</p>
+<fieldset><legend>De onde vem o site</legend><div class="modo">
+<label class="op"><input type="radio" name="modo" id="mLink" value="link" checked>Link na internet</label>
+<label class="op"><input type="radio" name="modo" id="mArq" value="arquivos">Meus arquivos</label></div></fieldset>
+<div class="c" id="cLink"><label for="url">Link do site</label><input type="text" id="url" inputmode="url" autocapitalize="off" autocomplete="url" placeholder="https://meusite.com.br"></div>
+<div class="c" id="cArq" hidden><label for="zip">Arquivo ZIP ou arquivos soltos</label><input type="file" id="zip" multiple>
+<div id="cPasta"><label for="pasta" style="margin-top:12px">Ou uma pasta inteira</label><input type="file" id="pasta" webkitdirectory></div>
+<small id="info">O site precisa ter um arquivo index.html. O app funcionará sem internet.</small></div>
+<div class="c"><label for="nome">Nome do aplicativo</label><input type="text" id="nome" maxlength="40" placeholder="Meu app"></div>
+<div class="c"><label for="icone">Ícone (opcional)</label><input type="file" id="icone" accept="image/*"><small>Uma imagem quadrada fica melhor. Sem imagem, uso a primeira letra do nome.</small></div>
+<div class="c"><label for="cor">Cor do aplicativo</label><input type="color" id="cor" value="#1a5adc"></div>
+<details><summary>Mais opções</summary>
+<div class="c"><label for="pacote">Identificador do app</label><input type="text" id="pacote" autocapitalize="off" spellcheck="false"><small>Precisa ser único. Mantenha o mesmo para atualizar um app já instalado.</small></div>
+<div class="dupla c"><div><label for="vn">Versão</label><input type="text" id="vn" value="1.0" maxlength="20"></div><div><label for="vc">Número interno</label><input type="number" id="vc" value="1" min="1" max="2100000000"></div></div>
+<div class="c"><label for="ori">Orientação da tela</label><select id="ori"><option value="livre">Livre</option><option value="retrato">Em pé</option><option value="paisagem">Deitada</option></select></div>
+<label class="op"><input type="checkbox" id="cheia">Tela cheia, sem as barras do Android</label>
+<label class="op"><input type="checkbox" id="fora" checked>Abrir links de outros sites no navegador</label>
+<div class="c" style="margin-top:16px"><b>Chave de assinatura</b><small style="margin-bottom:10px">O Android só aceita uma atualização feita com a mesma chave. Guarde uma cópia e não a compartilhe.</small>
+<button type="button" id="exp">Salvar cópia da chave</button><label for="imp" style="margin-top:14px">Usar uma chave salva</label><input type="file" id="imp"></div></details>
+<button id="gerar">Gerar APK</button><p id="estado" role="status"></p><a class="baixar" id="baixar" hidden></a>
+</form>
+<aside><div class="fone" aria-hidden="true"><i></i><div><canvas id="previa" width="288" height="288"></canvas><b id="pNome">Meu app</b></div></div>
+<section><h2>Para instalar</h2><ol><li>Leve o APK para o celular, se ele foi gerado no computador.</li><li>Toque no arquivo e autorize a instalação de fontes desconhecidas quando o Android pedir.</li><li>Funciona no Android 8 ou mais novo.</li></ol></section></aside>
+</main>
+<script>// Gerador de APK em JavaScript puro: funciona offline e sem WebCrypto.
+const Gerador = (() => {
+  const MODELO = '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/yIAAAACARAAOAAAAAUAAAD//////////yEAAAAUABQAAQAAAAAAAAAYAAAAAwAAABUAAAAIAAADFQAAAAMBEAAYAAAABQAAAP//////////IQAAAAIBEACIAAAABgAAAP//////////FgAAABQAFAAFAAAAAAAAABgAAAAAAAAA/////wgAAAFBAgMBGAAAAAEAAAAbAAAACAAAAxsAAAAYAAAAAgAAAP////8IAAABAAACfxgAAAALAAAA/////wgAABL/////GAAAAAwAAAD/////CAAAEv////8CARAAdAAAAAkAAAD//////////xEAAAAUABQABAAAAAAAAAAYAAAAAwAAACMAAAAIAAADIwAAABgAAAAEAAAA/////wgAABL/////GAAAAAUAAAD/////CAAAEfAfAAAYAAAACQAAAP////8IAAAREAAAAAIBEAAkAAAADAAAAP//////////GQAAABQAFAAAAAAAAAAAAAIBEAA4AAAADQAAAP//////////EAAAABQAFAABAAAAAAAAABgAAAADAAAAEwAAAAgAAAMTAAAAAwEQABgAAAANAAAA//////////8QAAAAAgEQADgAAAAOAAAA//////////8XAAAAFAAUAAEAAAAAAAAAGAAAAAMAAAAUAAAACAAAAxQAAAADARAAGAAAAA4AAAD//////////xcAAAADARAAGAAAAAwAAAD//////////xkAAAADARAAGAAAAAkAAAD//////////xEAAAADARAAGAAAAAYAAAD//////////xYAAAADARAAGAAAAAIAAAD//////////xoAAAABARAAGAAAAAIAAAD/////EgAAABgAAABQSwMEFAAAAAAAAAAhAEkzYKFKAAAASgAAACYAAAByZXMvZHJhd2FibGUtbm9kcGktdjQvaWNvbmVfZnJlbnRlLnBuZ4lQTkcNChoKAAAADUlIRFIAAAAIAAAACAgEAAAAbgZ2AAAAABFJREFUCNdj/M+ACpgYBkQAAItBAQ8nR3LRAAAAAElFTkSuQmCCUEsDBBQAAAAAAAAAIQC3DI5RSwAAAEsAAAAlAAAAcmVzL2RyYXdhYmxlLW5vZHBpLXY0L2ljb25lX2Z1bmRvLnBuZ4lQTkcNChoKAAAADUlIRFIAAAAIAAAACAgGAAAAxA++iwAAABJJREFUeJxjEIm68x8fZhgZCgAGDZJBq4prbQAAAABJRU5ErkJgglBLAwQUAAAAAAAAACEA7O2PDcABAADAAQAAHwAAAHJlcy9taXBtYXAtYW55ZHBpLXYyMS9pY29uZS54bWwDAAgAwAEAAAEAHACgAAAABgAAAAAAAAAAAQAANAAAAAAAAAAAAAAACwAAABsAAAAlAAAAMgAAAD8AAAAICGRyYXdhYmxlAA0NYWRhcHRpdmUtaWNvbgAHB2FuZHJvaWQACgpiYWNrZ3JvdW5kAAoKZm9yZWdyb3VuZAAqKmh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZACAAQgADAAAAJkBAQEAARAAGAAAAAIAAAD/////AgAAAAUAAAACARAAJAAAAAIAAAD//////////wEAAAAUABQAAAAAAAAAAAACARAAOAAAAAMAAAD//////////wMAAAAUABQAAQAAAAAAAAAFAAAAAAAAAP////8IAAABAQABfwMBEAAYAAAAAwAAAP//////////AwAAAAIBEAA4AAAABAAAAP//////////BAAAABQAFAABAAAAAAAAAAUAAAAAAAAA/////wgAAAEAAAF/AwEQABgAAAAEAAAA//////////8EAAAAAwEQABgAAAACAAAA//////////8BAAAAAQEQABgAAAACAAAA/////wIAAAAFAAAAUEsDBBQAAAAAAAAAIQC6wbOycAMAAHADAAAOAAAAcmVzb3VyY2VzLmFyc2MCAAwAcAMAAAEAAAABABwAnAAAAAMAAAAAAAAAAAEAACgAAAAAAAAAAAAAACkAAABRAAAAJiZyZXMvZHJhd2FibGUtbm9kcGktdjQvaWNvbmVfZnJlbnRlLnBuZwAlJXJlcy9kcmF3YWJsZS1ub2RwaS12NC9pY29uZV9mdW5kby5wbmcAHx9yZXMvbWlwbWFwLWFueWRwaS12MjEvaWNvbmUueG1sAAAAAiAByAIAAH8AAABtAG8AZABlAGwAbwAuAHAAYQBjAG8AdABlAC4AdAByAG8AYwBhAHIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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';
+  const utf8 = s => new TextEncoder().encode(s);
+  const juntar = (...ps) => {
+    const o = new Uint8Array(ps.reduce((n, p) => n + p.length, 0));
+    let i = 0;
+    for (const p of ps) { o.set(p, i); i += p.length; }
+    return o;
+  };
+  const u16 = n => Uint8Array.of(n, n >>> 8);
+  const u32 = n => Uint8Array.of(n, n >>> 8, n >>> 16, n >>> 24);
+  const visao = b => new DataView(b.buffer, b.byteOffset, b.byteLength);
+  const deB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const paraB64 = b => btoa(Array.from(b, c => String.fromCharCode(c)).join(''));
+
+  // ---------- SHA-256 e CRC-32 ----------
+  const K = new Uint32Array(64), H0 = new Uint32Array(8);
+  {
+    let n = 2, i = 0;
+    const frac = x => ((x - Math.floor(x)) * 4294967296) >>> 0;
+    for (; i < 64; n++) {
+      let primo = true;
+      for (let j = 2; j * j <= n; j++) if (n % j === 0) { primo = false; break; }
+      if (!primo) continue;
+      if (i < 8) H0[i] = frac(Math.sqrt(n));
+      K[i++] = frac(Math.cbrt(n));
+    }
+  }
+  function sha256(m) {
+    const h = H0.slice(), w = new Uint32Array(64), resto = m.length % 64;
+    const fim = new Uint8Array(resto < 56 ? 64 : 128);
+    fim.set(m.subarray(m.length - resto));
+    fim[resto] = 128;
+    const vf = visao(fim);
+    vf.setUint32(fim.length - 8, Math.floor(m.length / 536870912));
+    vf.setUint32(fim.length - 4, (m.length * 8) >>> 0);
+    const bloco = (v, p) => {
+      for (let i = 0; i < 16; i++) w[i] = v.getUint32(p + i * 4);
+      for (let i = 16; i < 64; i++) {
+        const a = w[i - 15], b = w[i - 2];
+        w[i] = w[i - 16] + w[i - 7] + ((a >>> 7 | a << 25) ^ (a >>> 18 | a << 14) ^ a >>> 3)
+          + ((b >>> 17 | b << 15) ^ (b >>> 19 | b << 13) ^ b >>> 10);
+      }
+      let [a, b, c, d, e, f, g, x] = h;
+      for (let i = 0; i < 64; i++) {
+        const t = (x + ((e >>> 6 | e << 26) ^ (e >>> 11 | e << 21) ^ (e >>> 25 | e << 7)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+        const s = (((a >>> 2 | a << 30) ^ (a >>> 13 | a << 19) ^ (a >>> 22 | a << 10)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+        x = g; g = f; f = e; e = (d + t) | 0; d = c; c = b; b = a; a = (t + s) | 0;
+      }
+      h[0] += a; h[1] += b; h[2] += c; h[3] += d; h[4] += e; h[5] += f; h[6] += g; h[7] += x;
+    };
+    const v = visao(m);
+    for (let p = 0; p + 64 <= m.length; p += 64) bloco(v, p);
+    for (let p = 0; p < fim.length; p += 64) bloco(vf, p);
+    const o = new Uint8Array(32);
+    h.forEach((x, i) => visao(o).setUint32(i * 4, x));
+    return o;
+  }
+  const TAB = Uint32Array.from({ length: 256 }, (_, n) => {
+    for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ n >>> 1 : n >>> 1;
+    return n;
+  });
+  const crc32 = b => {
+    let c = -1;
+    for (let i = 0; i < b.length; i++) c = TAB[(c ^ b[i]) & 255] ^ c >>> 8;
+    return ~c >>> 0;
+  };
+
+  // ---------- ECDSA P-256 ----------
+  const P = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn;
+  const N = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
+  const G = [0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296n,
+    0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5n, 1n];
+  const mod = (a, m) => { const r = a % m; return r < 0n ? r + m : r; };
+  const inverso = (a, m) => {
+    let [r, s, x, y] = [m, mod(a, m), 0n, 1n];
+    while (s) { const q = r / s; [r, s] = [s, r - q * s]; [x, y] = [y, x - q * y]; }
+    return mod(x, m);
+  };
+  const dobro = ([x, y, z]) => {
+    if (!z) return [0n, 1n, 0n];
+    const zz = z * z % P, yy = y * y % P, s = 4n * x * yy % P, m = mod(3n * (x - zz) * (x + zz), P);
+    const x3 = mod(m * m - 2n * s, P);
+    return [x3, mod(m * (s - x3) - 8n * yy * yy, P), 2n * y * z % P];
+  };
+  const soma = (a, b) => {
+    if (!a[2]) return b;
+    if (!b[2]) return a;
+    const za = a[2] * a[2] % P, zb = b[2] * b[2] % P;
+    const u1 = a[0] * zb % P, u2 = b[0] * za % P;
+    const s1 = a[1] * zb % P * b[2] % P, s2 = b[1] * za % P * a[2] % P;
+    if (u1 === u2) return s1 === s2 ? dobro(a) : [0n, 1n, 0n];
+    const h = mod(u2 - u1, P), r = mod(s2 - s1, P), hh = h * h % P, hhh = h * hh % P, v = u1 * hh % P;
+    const x = mod(r * r - hhh - 2n * v, P);
+    return [x, mod(r * (v - x) - s1 * hhh, P), h * a[2] % P * b[2] % P];
+  };
+  const vezesG = k => {
+    let r = [0n, 1n, 0n];
+    for (let i = 255n; i >= 0n; i--) { r = dobro(r); if (k >> i & 1n) r = soma(r, G); }
+    const zi = inverso(r[2], P), z2 = zi * zi % P;
+    return [r[0] * z2 % P, r[1] * z2 % P * zi % P];
+  };
+  const bytes32 = n => Uint8Array.from(n.toString(16).padStart(64, '0').match(/../g), x => parseInt(x, 16));
+  const numero = b => BigInt('0x' + Array.from(b, x => x.toString(16).padStart(2, '0')).join(''));
+  const sorteio = () => {
+    for (;;) { const n = numero(crypto.getRandomValues(new Uint8Array(32))); if (n > 0n && n < N) return n; }
+  };
+
+  // ---------- DER / certificado ----------
+  const der = (t, ...c) => {
+    const d = juntar(...c), n = d.length;
+    return juntar(n < 128 ? Uint8Array.of(t, n) : n < 256 ? Uint8Array.of(t, 129, n) : Uint8Array.of(t, 130, n >> 8, n), d);
+  };
+  const inteiro = b => {
+    let i = 0;
+    while (i < b.length - 1 && !b[i]) i++;
+    b = b.subarray(i);
+    return der(2, b[0] & 128 ? juntar(Uint8Array.of(0), b) : b);
+  };
+  const oid = (...b) => der(6, Uint8Array.from(b));
+  const ECDSA256 = () => der(48, oid(0x2a, 0x86, 0x48, 0xce, 0x3d, 4, 3, 2));
+  const assinar = (d, m) => {
+    const e = numero(sha256(m));
+    for (;;) {
+      const k = sorteio(), r = vezesG(k)[0] % N;
+      const s = r && inverso(k, N) * ((e + r * d) % N) % N;
+      if (r && s) return der(48, inteiro(bytes32(r)), inteiro(bytes32(s)));
+    }
+  };
+  const chavePublica = d => {
+    const [x, y] = vezesG(d);
+    return der(48, der(48, oid(0x2a, 0x86, 0x48, 0xce, 0x3d, 2, 1), oid(0x2a, 0x86, 0x48, 0xce, 0x3d, 3, 1, 7)),
+      der(3, Uint8Array.of(0, 4), bytes32(x), bytes32(y)));
+  };
+  function novaChave() {
+    const d = sorteio(), serie = crypto.getRandomValues(new Uint8Array(8));
+    serie[0] = serie[0] & 127 | 1;
+    const nome = der(48, der(49, der(48, oid(0x55, 4, 3), der(12, utf8('Conversor de site em APK')))));
+    const tbs = der(48, der(0xa0, der(2, Uint8Array.of(2))), inteiro(serie), ECDSA256(), nome,
+      der(48, der(23, utf8('240101000000Z')), der(24, utf8('20740101000000Z'))), nome, chavePublica(d));
+    const cert = der(48, tbs, ECDSA256(), der(3, Uint8Array.of(0), assinar(d, tbs)));
+    return { tipo: 'chave-conversor-apk', d: d.toString(16), cert: paraB64(cert) };
+  }
+  // Uma chave válida tem o certificado correspondente à parte privada.
+  function chaveValida(k) {
+    try {
+      if (!k || k.tipo !== 'chave-conversor-apk' || !/^[0-9a-f]{1,64}$/.test(k.d)) return false;
+      const d = BigInt('0x' + k.d);
+      if (d <= 0n || d >= N) return false;
+      const achar = b => Array.from(b, x => String.fromCharCode(x)).join('');
+      return achar(deB64(k.cert)).includes(achar(chavePublica(d)));
+    } catch { return false; }
+  }
+
+  // ---------- ZIP ----------
+  function lerZip(b) {
+    const v = visao(b);
+    let e = b.length - 22;
+    while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw Error('O arquivo ZIP está danificado ou não é um ZIP.');
+    const total = v.getUint16(e + 10, true), saida = [];
+    let p = v.getUint32(e + 16, true);
+    if (p === 0xffffffff || total === 0xffff) throw Error('Este ZIP é grande demais.');
+    for (let i = 0; i < total; i++) {
+      if (v.getUint32(p, true) !== 0x02014b50) throw Error('O arquivo ZIP está danificado.');
+      const flags = v.getUint16(p + 8, true), metodo = v.getUint16(p + 10, true), crc = v.getUint32(p + 16, true);
+      const comp = v.getUint32(p + 20, true), tam = v.getUint32(p + 24, true), nl = v.getUint16(p + 28, true);
+      const l = v.getUint32(p + 42, true);
+      const nome = new TextDecoder().decode(b.subarray(p + 46, p + 46 + nl)).replace(/\\/g, '/');
+      p += 46 + nl + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+      if (nome.endsWith('/')) continue;
+      if (flags & 1) throw Error('O ZIP tem senha. Envie um ZIP sem senha.');
+      if (metodo !== 0 && metodo !== 8) throw Error('O ZIP usa uma compressão não suportada. Compacte de novo no formato ZIP comum.');
+      const ini = l + 30 + v.getUint16(l + 26, true) + v.getUint16(l + 28, true);
+      saida.push({ nome, metodo, crc, tam, dados: b.subarray(ini, ini + comp) });
+    }
+    return saida;
+  }
+  const guardar = (nome, dados) => ({ nome, metodo: 0, crc: crc32(dados), tam: dados.length, dados });
+
+  function montar(itens) {
+    const corpo = [], indice = [];
+    let pos = 0;
+    for (const e of itens) {
+      const n = utf8(e.nome);
+      // Itens sem compressão começam em múltiplo de 4, como o Android exige.
+      const falta = e.metodo ? 0 : (4 - (pos + 30 + n.length) % 4) % 4;
+      const extra = falta ? juntar(u16(0xd935), u16(falta), new Uint8Array(falta)) : new Uint8Array(0);
+      const comum = juntar(u16(20), u16(0x800), u16(e.metodo), u16(0), u16(0x21), u32(e.crc), u32(e.dados.length), u32(e.tam), u16(n.length));
+      const cab = juntar(u32(0x04034b50), comum, u16(extra.length), n, extra);
+      indice.push(juntar(u32(0x02014b50), u16(20), comum, u16(0), u16(0), u16(0), u16(0), u32(0), u32(pos), n));
+      corpo.push(cab, e.dados);
+      pos += cab.length + e.dados.length;
+    }
+    return { corpo: juntar(...corpo), indice: juntar(...indice), total: itens.length };
+  }
+
+  // ---------- Assinatura APK v2 ----------
+  const pre = (...p) => { const d = juntar(...p); return juntar(u32(d.length), d); };
+  function assinarApk({ corpo, indice, total }, chave) {
+    const fim = o => juntar(u32(0x06054b50), u32(0), u16(total), u16(total), u32(indice.length), u32(o), u16(0));
+    const resumos = [];
+    for (const s of [corpo, indice, fim(corpo.length)])
+      for (let i = 0; i < s.length; i += 1048576) {
+        const c = s.subarray(i, i + 1048576);
+        resumos.push(sha256(juntar(Uint8Array.of(0xa5), u32(c.length), c)));
+      }
+    const resumo = sha256(juntar(Uint8Array.of(0x5a), u32(resumos.length), ...resumos));
+    const d = BigInt('0x' + chave.d), alg = u32(0x0201);
+    const dados = juntar(pre(pre(alg, pre(resumo))), pre(pre(deB64(chave.cert))), pre());
+    const signatario = juntar(pre(dados), pre(pre(alg, pre(assinar(d, dados)))), pre(chavePublica(d)));
+    const v2 = pre(pre(signatario));
+    const par = juntar(u32(v2.length + 4), u32(0), u32(0x7109871a), v2);
+    const tam = juntar(u32(par.length + 24), u32(0));
+    const bloco = juntar(tam, par, tam, utf8('APK Sig Block 42'));
+    return juntar(corpo, bloco, indice, fim(corpo.length + bloco.length));
+  }
+
+  // ---------- Manifesto binário ----------
+  function trocarManifesto(b, trocas, versao) {
+    const v = visao(b), tamPool = v.getUint32(12, true), n = v.getUint32(16, true);
+    const flags = v.getUint32(24, true), ini = 8 + v.getUint32(28, true);
+    if (v.getUint32(20, true)) throw Error('Modelo inesperado.');
+    const textos = [];
+    for (let i = 0; i < n; i++) {
+      let p = ini + v.getUint32(36 + i * 4, true);
+      if (flags & 256) {
+        p += b[p] & 128 ? 2 : 1;
+        let t = b[p++];
+        if (t & 128) t = (t & 127) << 8 | b[p++];
+        textos.push(new TextDecoder().decode(b.subarray(p, p + t)));
+      } else {
+        const t = v.getUint16(p, true);
+        textos.push(new TextDecoder('utf-16le').decode(b.subarray(p + 2, p + 2 + t * 2)));
+      }
+    }
+    for (const [de, para] of Object.entries(trocas)) {
+      const i = textos.indexOf(de);
+      if (i < 0) throw Error('Modelo sem o campo ' + de);
+      textos[i] = para;
+    }
+    const pos = [], partes = [];
+    let q = 0;
+    for (const t of textos) {
+      const s = new Uint8Array(t.length * 2 + 4);
+      visao(s).setUint16(0, t.length, true);
+      for (let i = 0; i < t.length; i++) visao(s).setUint16(2 + i * 2, t.charCodeAt(i), true);
+      pos.push(u32(q)); partes.push(s); q += s.length;
+    }
+    if (q % 4) partes.push(new Uint8Array(4 - q % 4));
+    const textosB = juntar(...partes), comeco = 28 + n * 4;
+    const pool = juntar(u16(1), u16(28), u32(comeco + textosB.length), u32(n), u32(0), u32(0), u32(comeco), u32(0), ...pos, textosB);
+    const resto = b.slice(8 + tamPool), r = visao(resto);
+    let alvo = -1, feito = false;
+    for (let p = 0; p < resto.length; p += r.getUint32(p + 4, true)) {
+      const tipo = r.getUint16(p, true), cab = r.getUint16(p + 2, true);
+      if (tipo === 0x180) {
+        for (let i = 0, c = (r.getUint32(p + 4, true) - cab) / 4; i < c; i++)
+          if (r.getUint32(p + cab + i * 4, true) === 0x0101021b) alvo = i;
+      } else if (tipo === 0x102) {
+        const e = p + cab, a0 = e + r.getUint16(e + 8, true), as = r.getUint16(e + 10, true);
+        for (let i = 0; i < r.getUint16(e + 12, true); i++) {
+          const a = a0 + i * as;
+          if (r.getUint32(a + 4, true) === alvo) { r.setInt32(a + 8, -1, true); r.setUint32(a + 16, versao, true); feito = true; }
+        }
+      }
+    }
+    if (!feito) throw Error('Modelo sem versão.');
+    return juntar(u16(3), u16(8), u32(8 + pool.length + resto.length), pool, resto);
+  }
+
+  // Remove lixo e a pasta-raiz comum, para index.html ficar no topo.
+  function arrumarSite(itens) {
+    itens = itens.filter(e => !/(^|\/)(__MACOSX|\.git|\.DS_Store|Thumbs\.db)(\/|$)/.test(e.nome)
+      && !e.nome.split('/').includes('..'));
+    const raizes = itens.map(e => e.nome).filter(x => /(^|\/)index\.html$/.test(x)).sort((a, b) => a.split('/').length - b.split('/').length);
+    if (!raizes.length) throw Error('Não encontrei um arquivo index.html no site enviado.');
+    const raiz = raizes[0].slice(0, -10);
+    return itens.filter(e => e.nome.startsWith(raiz)).map(e => ({ ...e, nome: e.nome.slice(raiz.length) }));
+  }
+
+  /** o: {nome, pacote, versao, versaoNome, config, fundo, frente, site, chave} -> Uint8Array */
+  function gerar(o) {
+    const itens = lerZip(deB64(MODELO)).map(e => {
+      if (e.nome === 'AndroidManifest.xml') {
+        if (e.metodo) throw Error('Modelo inválido.');
+        return guardar(e.nome, trocarManifesto(e.dados, {
+          'modelo.pacote.trocar': o.pacote, 'modelo-nome-trocar': o.nome, 'modelo-versao-trocar': o.versaoNome,
+        }, o.versao));
+      }
+      if (e.nome.endsWith('icone_fundo.png')) return guardar(e.nome, o.fundo);
+      if (e.nome.endsWith('icone_frente.png')) return guardar(e.nome, o.frente);
+      if (e.nome === 'assets/config.json') return guardar(e.nome, utf8(JSON.stringify(o.config)));
+      return e;
+    });
+    const vistos = new Set();
+    for (const e of o.site || []) {
+      if (vistos.has(e.nome)) continue;
+      vistos.add(e.nome);
+      itens.push({ ...e, nome: 'assets/www/' + e.nome });
+    }
+    return assinarApk(montar(itens), o.chave);
+  }
+  return { gerar, lerZip, guardar, arrumarSite, novaChave, chaveValida, sha256 };
+})();
+if (typeof module !== 'undefined') module.exports = Gerador;
+</script>
+<script>{
+const $ = id => document.getElementById(id);
+const mem = { ler(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, por(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } } };
+const campos = ['url', 'nome', 'cor', 'pacote', 'vn', 'vc', 'ori', 'cheia', 'fora', 'mArq'];
+let imagem = null, arquivos = [], idManual = false, urlApk = null, chave = mem.ler('chave-apk');
+if (!Gerador.chaveValida(chave)) chave = null;
+const pegarChave = () => { if (!chave) { chave = Gerador.novaChave(); mem.por('chave-apk', chave); } return chave; };
+const dizer = (t, erro) => { $('estado').textContent = t; $('estado').className = erro ? 'erro' : ''; };
+const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const lerUrl = () => { let u = $('url').value.trim(); if (!u) return null; if (!/^[a-z]+:\/\//i.test(u)) u = 'https://' + u; try { u = new URL(u); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u : null; } catch { return null; } };
+const modoLink = () => $('mLink').checked;
+function sugerirId() {
+  if (idManual) return;
+  const u = modoLink() && lerUrl();
+  let ps = u && !/^[\d.]+$/.test(u.hostname) ? u.hostname.replace(/^www\./, '').split('.').reverse() : [];
+  ps = [...ps, $('nome').value || 'site'].map(semAcento).filter(Boolean).map(p => /^\d/.test(p) ? 'a' + p : p);
+  $('pacote').value = ['app', ...ps].join('.');
+}
+function pintar(ctx, n, parte) {
+  const cor = $('cor').value;
+  if (parte !== 'frente') { ctx.fillStyle = cor; ctx.fillRect(0, 0, n, n); }
+  if (parte === 'fundo') return;
+  // O Android mostra só os 72/108 centrais do ícone; a prévia já é esse recorte.
+  const lado = parte ? n * 72 / 108 : n, m = (n - lado) / 2;
+  if (imagem) {
+    const e = Math.max(lado / imagem.width, lado / imagem.height), w = imagem.width * e, h = imagem.height * e;
+    ctx.save(); ctx.beginPath(); ctx.rect(m, m, lado, lado); ctx.clip();
+    ctx.drawImage(imagem, (n - w) / 2, (n - h) / 2, w, h); ctx.restore();
+  } else {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(cor.slice(i, i + 2), 16));
+    ctx.fillStyle = r * 299 + g * 587 + b * 114 > 150000 ? '#111' : '#fff';
+    ctx.font = `700 ${lado * .55}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(([...$('nome').value.trim()][0] || 'M').toUpperCase(), n / 2, n / 2 + lado * .035);
+  }
+}
+const png = parte => {
+  const c = document.createElement('canvas'); c.width = c.height = 432; pintar(c.getContext('2d'), 432, parte);
+  return Uint8Array.from(atob(c.toDataURL('image/png').split(',')[1]), x => x.charCodeAt(0));
+};
+function atualizar() {
+  $('cLink').hidden = !modoLink(); $('cArq').hidden = modoLink();
+  document.documentElement.style.setProperty('--app', $('cor').value);
+  $('pNome').textContent = $('nome').value.trim() || 'Meu app';
+  const x = $('previa').getContext('2d'); x.clearRect(0, 0, 288, 288); pintar(x, 288);
+  sugerirId();
+}
+const salvar = () => mem.por('form-apk', { idManual, ...Object.fromEntries(campos.map(i => [i, /checkbox|radio/.test($(i).type) ? $(i).checked : $(i).value])) });
+const antes = mem.ler('form-apk');
+if (antes) { idManual = !!antes.idManual; for (const i of campos) if (i in antes) /checkbox|radio/.test($(i).type) ? $(i).checked = antes[i] : $(i).value = antes[i]; }
+$('cPasta').hidden = !('webkitdirectory' in HTMLInputElement.prototype) || /Android|iPhone/i.test(navigator.userAgent);
+$('f').addEventListener('input', e => {
+  if (e.target.id === 'pacote') idManual = !!e.target.value;
+  if (!$('baixar').hidden) { $('baixar').hidden = true; dizer(''); }
+  atualizar(); salvar();
+});
+$('icone').addEventListener('change', async e => {
+  imagem = null;
+  const a = e.target.files[0];
+  if (a) {
+    const i = new Image(), u = URL.createObjectURL(a); i.src = u;
+    try { await i.decode(); if (!i.width) throw 0; imagem = i; dizer(''); } catch { dizer('Não consegui ler essa imagem. Use PNG ou JPG.', true); }
+  }
+  atualizar();
+});
+for (const id of ['zip', 'pasta']) $(id).addEventListener('change', e => {
+  arquivos = [...e.target.files]; $(id === 'zip' ? 'pasta' : 'zip').value = '';
+  $('info').textContent = arquivos.length ? `${arquivos.length} arquivo(s), ${(arquivos.reduce((n, a) => n + a.size, 0) / 1048576).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} MB.` : 'O site precisa ter um arquivo index.html.';
+});
+const bytes = async a => new Uint8Array(await a.arrayBuffer());
+async function lerSite() {
+  if (!arquivos.length) throw Error('Escolha os arquivos do site.');
+  if (arquivos.length === 1) {
+    const b = await bytes(arquivos[0]);
+    if (b[0] === 80 && b[1] === 75) return Gerador.arrumarSite(Gerador.lerZip(b));
+    if (/\.html?$/i.test(arquivos[0].name)) return [Gerador.guardar('index.html', b)];
+  }
+  const l = [];
+  for (const a of arquivos) l.push(Gerador.guardar(a.webkitRelativePath || a.name, await bytes(a)));
+  return Gerador.arrumarSite(l);
+}
+$('exp').addEventListener('click', () => {
+  const a = document.createElement('a'), u = URL.createObjectURL(new Blob([JSON.stringify(pegarChave())], { type: 'application/json' }));
+  a.href = u; a.download = 'chave-apk.json'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+});
+$('imp').addEventListener('change', async e => {
+  if (!e.target.files[0]) return;
+  try {
+    const k = JSON.parse(await e.target.files[0].text());
+    if (!Gerador.chaveValida(k)) throw 0;
+    chave = k; mem.por('chave-apk', k); dizer('Chave carregada. Os próximos APKs usarão essa chave.');
+  } catch { dizer('Este arquivo não é uma chave salva por este conversor.', true); }
+});
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('baixar').hidden = true; $('gerar').disabled = true; dizer('Gerando o APK…');
+  await new Promise(r => setTimeout(r, 30));
+  try {
+    const nome = $('nome').value.trim(), pacote = $('pacote').value.trim(), vc = Number($('vc').value), u = modoLink() ? lerUrl() : null;
+    if (modoLink() && !u) throw Error('Digite um link válido, como https://meusite.com.br.');
+    if (!nome) throw Error('Digite o nome do aplicativo.');
+    if (!/^[a-zA-Z]\w*(\.[a-zA-Z]\w*)+$/.test(pacote) || pacote.length > 200) throw Error('O identificador deve ter partes separadas por ponto, só com letras e números, como app.minhaloja.');
+    if (!Number.isInteger(vc) || vc < 1 || vc > 2100000000) throw Error('O número interno deve ser um número inteiro a partir de 1.');
+    const site = u ? [] : await lerSite();
+    const apk = Gerador.gerar({ nome, pacote, versao: vc, versaoNome: $('vn').value.trim() || '1.0', site, chave: pegarChave(), fundo: png('fundo'), frente: png('frente'),
+      config: { url: u ? u.href : 'https://app.local/', cor: $('cor').value, telaCheia: $('cheia').checked, orientacao: $('ori').value, linksFora: $('fora').checked } });
+    if (urlApk) URL.revokeObjectURL(urlApk);
+    urlApk = URL.createObjectURL(new Blob([apk], { type: 'application/vnd.android.package-archive' }));
+    const b = $('baixar'); b.href = urlApk; b.download = (semAcento(nome) || 'aplicativo') + '.apk';
+    b.textContent = `Baixar ${b.download} (${Math.ceil(apk.length / 1024).toLocaleString('pt-BR')} KB)`; b.hidden = false;
+    dizer('APK pronto. Para atualizar este app depois, aumente o número interno em “Mais opções”.');
+  } catch (x) { dizer(x.message || 'Não foi possível gerar o APK.', true); }
+  $('gerar').disabled = false;
+});
+atualizar();
+}</script></body></html>
