@@ -60,7 +60,7 @@ pagina(1, [
   ["DOWNLOADS", "https://jbmsantos0398.github.io/DOWNLOADS/", "Meus sites, Html, Zip"],
   ["DOWNLOADS-1", "https://jbmsantos0398.github.io/DOWNLOADS-1/", "Meus sites, Html, Zip"],
 
-  ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
+  ["NETNOAR", "https://jbmsantos0398.github.io/NETNOAR/", "Meus sites, Novo 2027"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
