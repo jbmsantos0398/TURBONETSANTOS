@@ -69,7 +69,7 @@ pagina(1, [
 
 
   ["Kaho Brazuca", "https://www.youtube.com/@kaho.brazuca", "Canais do youtube"],
-  ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
+  ["Tiktok", "https://www.tiktok.com/", "Site, Vídeos, Redes sociais"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
