@@ -63,8 +63,8 @@ pagina(1, [
   ["NETNOAR ⭐⭐⭐⭐⭐⭐⭐", "https://jbmsantos0398.github.io/NETNOAR/", "Meus sites, Novo 2027"],
   ["As Ribeirinhas da Amazônia Fabiola e Fabiane.", "https://www.youtube.com/@asribeirinhasdaamazonia", "Canais do youtube"],
   ["Iva Delicia soares", "https://www.youtube.com/@IvaDeliciasoares", "Canais do youtube"],
-  ["intan aninda", "https://www.youtube.com/@intananindapetualang", "Canais do youtube"],
-  ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
+  ["Intan Aninda", "https://www.youtube.com/@intananindapetualang", "Canais do youtube"],
+  ["ElenTV ", "https://www.youtube.com/@elentvoficial", "Canais do youtube"],
 
 
 
