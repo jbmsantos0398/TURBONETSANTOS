@@ -13,7 +13,7 @@ pagina(2, [
 
   ["Tiksexo", "https://tiksexo.com/populares/page/3/", "Sites de vídeos pornô, Adulto"],
   ["Theporndude", "https://theporndude.com/pt", "Lista de sites com vídeos porno, Adulto"],
-  ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
+  ["Hardcorehd.xxx", "https://hardcorehd.xxx/", "Sites de vídeos pornô, Adulto"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
 
