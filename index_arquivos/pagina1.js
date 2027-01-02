@@ -72,9 +72,9 @@ pagina(1, [
   ["Tiktok", "https://www.tiktok.com/", "Site, Vídeos, Redes sociais"],
   ["Downloads de programas", "https://jbmsantos0398.github.io/DOWNLOADS/index_arquivos/DOWNLOADS%20DE%20PROGRAMAS.zip", "Lista online, Html, zip"],
   ["Archive", "https://archive.org/details/@filmessantos/lists/17/m%C3%BAsicas", "Site de armazenamento"],
-  ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
+  ["Ok.ru", "https://ok.ru/feed", "Site de armazenamento"],
 
-  ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
+  ["Onedrive", "https://onedrive.live.com/?login_hint=santosansung%40hotmail%2Ecom", "Lembretes, Site"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
