@@ -68,7 +68,7 @@ pagina(1, [
 
 
 
-  ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
+  ["Kaho Brazuca", "https://www.youtube.com/@kaho.brazuca", "Canais do youtube"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
   ["Nome⚫", "Link⚫", "Categorias⚫, Categorias⚫, Categorias⚫"],
